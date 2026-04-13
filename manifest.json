@@ -1,0 +1,10 @@
+{
+  "id": "obsidian-node-manager",
+  "name": "Node Manager",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "Manage [[wikilinks]] vault-wide. Add, remove, bulk add, find duplicates, health score, full undo.",
+  "author": "Pradeep Sriramula",
+  "authorUrl": "https://github.com/pradeepsriramula",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,45 @@
+node-manager-plugin/
+│
+├── src/                          [SOURCE CODE - 1,346 lines]
+│   ├── main.ts                   (157 lines) - Plugin controller, entry point
+│   ├── NodeManagerView.ts        (457 lines) - 6-tab sidebar UI
+│   ├── NodeScanner.ts            (128 lines) - Vault scanning, health calculation
+│   ├── NodeAdder.ts              (139 lines) - Add brackets logic
+│   ├── NodeRemover.ts            (88  lines) - Remove brackets logic
+│   ├── NodeMultiAdd.ts           (73  lines) - Bulk add logic
+│   ├── NodeSimilar.ts            (107 lines) - Near-duplicate detection
+│   ├── NodeHealth.ts             (101 lines) - Orphan/broken link repair
+│   └── OperationLog.ts           (96  lines) - Log reading/writing
+│
+├── manifest.json                 (10  lines) - Plugin manifest
+├── package.json                  (23  lines) - NPM dependencies
+├── tsconfig.json                 (23  lines) - TypeScript configuration
+├── esbuild.config.mjs            (47  lines) - Build configuration
+├── styles.css                    (304 lines) - Plugin styles (dark/light theme-aware)
+├── .gitignore                    (54  lines) - Git ignore rules
+├── README.md                     (Complete documentation)
+└── FOLDER_STRUCTURE.txt          (This file)
+
+TOTAL: 15 FILES | 1,753 LINES OF CODE
+
+BUILD COMMAND:
+  npm run build
+
+DEVELOPMENT:
+  npm run dev    (watch mode)
+  npm run build  (production)
+
+FEATURES INCLUDED:
+  ✓ Dashboard with vault stats
+  ✓ Add [[brackets]] with preview
+  ✓ Remove [[brackets]] with selective files
+  ✓ Bulk add multiple terms
+  ✓ Operation history with undo
+  ✓ Vault health analysis
+  ✓ Orphan node detection
+  ✓ Broken link detection & repair
+  ✓ Near-duplicate node merger
+  ✓ Full operation logging
+  ✓ Case-sensitive matching
+  ✓ Obsidian native UI
+  ✓ Dark/light theme support

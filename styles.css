@@ -1,0 +1,552 @@
+/* Node Manager Plugin Styles */
+
+.nm-tab-bar {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid var(--divider-color);
+  background-color: var(--background-secondary);
+  overflow-x: auto;
+}
+
+.nm-tab-btn {
+  padding: 8px 12px;
+  border: none;
+  background-color: var(--background-tertiary);
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 13px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.nm-tab-btn:hover {
+  background-color: var(--interactive-accent);
+  color: var(--text-normal);
+}
+
+.nm-tab-btn.nm-tab-active {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+  font-weight: 600;
+}
+
+.nm-content {
+  overflow-y: auto;
+  height: calc(100% - 50px);
+}
+
+.nm-panel {
+  padding: 16px;
+}
+
+.nm-panel h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: var(--text-normal);
+  font-size: 18px;
+}
+
+.nm-panel h3 {
+  margin-top: 12px;
+  margin-bottom: 8px;
+  color: var(--text-normal);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nm-panel p {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin: 4px 0;
+}
+
+.nm-panel input[type="text"],
+.nm-panel textarea {
+  width: 100%;
+  padding: 8px;
+  margin: 8px 0;
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-primary);
+  color: var(--text-normal);
+  border-radius: 4px;
+  font-family: var(--font-monospace);
+  font-size: 13px;
+}
+
+.nm-panel input[type="text"]:focus,
+.nm-panel textarea:focus {
+  outline: none;
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 2px var(--interactive-accent-rgb, rgba(124, 109, 249, 0.1));
+}
+
+.nm-panel button {
+  padding: 8px 12px;
+  margin: 4px 4px 4px 0;
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.nm-panel button:hover {
+  background-color: var(--interactive-accent);
+  opacity: 0.85;
+}
+
+.nm-panel button:active {
+  opacity: 0.7;
+}
+
+/* ── Dashboard ─────────────────────────────────────────────────────────── */
+
+.nm-dash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.nm-dash-header h2 {
+  margin: 0;
+}
+
+.nm-btn-refresh {
+  padding: 4px 10px;
+  font-size: 12px;
+  background: transparent;
+  border: 1px solid var(--background-modifier-border);
+  color: var(--text-muted);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.nm-btn-refresh:hover {
+  background-color: var(--background-secondary);
+  color: var(--text-normal);
+}
+
+.nm-dash-scanning {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.nm-health-card {
+  background-color: var(--background-secondary);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.nm-health-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.nm-health-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+.nm-health-score {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.nm-health-track {
+  width: 100%;
+  height: 6px;
+  background-color: var(--background-tertiary);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.nm-health-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+.nm-health-detail {
+  display: flex;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.nm-dot {
+  color: var(--text-faint);
+}
+
+.nm-metric-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.nm-metric-card {
+  background-color: var(--background-secondary);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.nm-metric-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-normal);
+  line-height: 1;
+}
+
+.nm-metric-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+.nm-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin: 0 0 6px 0;
+}
+
+.nm-issues-section {
+  margin-bottom: 14px;
+}
+
+.nm-no-issues {
+  font-size: 13px;
+  color: var(--text-success, #4caf50);
+  margin: 4px 0;
+}
+
+.nm-issue-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  margin: 4px 0;
+  background-color: var(--background-secondary);
+  border-radius: 5px;
+  font-size: 13px;
+  color: var(--text-normal);
+}
+
+.nm-btn-issue {
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  background-color: var(--background-tertiary);
+  border: 1px solid var(--background-modifier-border);
+  color: var(--text-muted);
+  border-radius: 3px;
+  cursor: pointer;
+  margin: 0;
+}
+
+.nm-btn-issue:hover {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-color: transparent;
+}
+
+.nm-top10 {
+  margin-bottom: 14px;
+}
+
+.nm-top-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  margin: 4px 0;
+  background-color: var(--background-secondary);
+  border-radius: 4px;
+  border-left: 3px solid var(--interactive-accent);
+}
+
+.nm-top-item span:first-child {
+  flex: 1;
+  color: var(--text-normal);
+  font-size: 13px;
+}
+
+.nm-count {
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.nm-count.nm-green {
+  background-color: rgba(76, 175, 80, 0.2);
+  color: var(--text-success, #4caf50);
+}
+
+.nm-count.nm-yellow {
+  background-color: rgba(255, 193, 7, 0.2);
+  color: var(--text-warning, #ffc107);
+}
+
+.nm-count.nm-red {
+  background-color: rgba(244, 67, 54, 0.2);
+  color: var(--text-error, #f44336);
+}
+
+.nm-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.nm-preview {
+  padding: 12px;
+  margin-top: 12px;
+  background-color: var(--background-secondary);
+  border-radius: 6px;
+  border-left: 3px solid var(--interactive-accent);
+}
+
+.nm-preview h3 {
+  margin-top: 0;
+}
+
+.nm-preview ul {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.nm-preview li {
+  color: var(--text-normal);
+  font-size: 12px;
+  margin: 4px 0;
+}
+
+.nm-checkbox {
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  margin: 4px 0;
+}
+
+.nm-checkbox input {
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+.nm-checkbox label {
+  flex: 1;
+  color: var(--text-normal);
+  font-size: 13px;
+  cursor: pointer;
+  margin: 0;
+}
+
+.nm-list {
+  margin: 8px 0;
+}
+
+.nm-list-item {
+  padding: 8px;
+  margin: 4px 0;
+  background-color: var(--background-secondary);
+  border-radius: 4px;
+  color: var(--text-normal);
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nm-list-item button {
+  margin: 0;
+}
+
+.nm-pair-item {
+  padding: 8px;
+  margin: 4px 0;
+  background-color: var(--background-secondary);
+  border-radius: 4px;
+  color: var(--text-normal);
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nm-pair-item span {
+  flex: 1;
+}
+
+.nm-pair-item button {
+  margin: 0;
+}
+
+.nm-history-item {
+  padding: 8px;
+  margin: 8px 0;
+  background-color: var(--background-secondary);
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 3px solid var(--interactive-accent);
+}
+
+.nm-history-item span {
+  flex: 1;
+  color: var(--text-normal);
+  font-size: 12px;
+  font-family: var(--font-monospace);
+}
+
+.nm-history-item button {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--divider-color);
+  margin: 12px 0;
+}
+
+.nm-preview-group {
+  margin-bottom: 6px;
+}
+
+.nm-preview-group-header {
+  display: flex;
+  align-items: center;
+  padding: 6px 8px;
+  background-color: var(--background-tertiary);
+  border-radius: 4px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.nm-preview-group-header:hover {
+  background-color: var(--interactive-hover);
+}
+
+.nm-group-toggle {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-right: 2px;
+  flex-shrink: 0;
+}
+
+.nm-group-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.nm-group-count {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.nm-preview-group-items {
+  padding-left: 12px;
+  border-left: 2px solid var(--background-modifier-border);
+  margin-left: 6px;
+  margin-top: 2px;
+}
+
+.nm-preview-group-items.nm-collapsed {
+  display: none;
+}
+
+/* ── Advanced Nodes Section ─────────────────────────────────────────────── */
+
+.nm-nodes-section {
+  margin-bottom: 14px;
+}
+
+.nm-node-search {
+  width: 100%;
+  padding: 7px 10px;
+  margin-bottom: 8px;
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-primary);
+  color: var(--text-normal);
+  border-radius: 6px;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.nm-node-search:focus {
+  outline: none;
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 2px var(--interactive-accent-rgb, rgba(124, 109, 249, 0.1));
+}
+
+.nm-nodes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.nm-btn-toggle {
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid var(--background-modifier-border);
+  color: var(--text-muted);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.nm-btn-toggle:hover {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-color: transparent;
+}
+
+.nm-node-list {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.nm-node-empty {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-style: italic;
+  margin: 8px 0;
+}
+
+.nm-not-found {
+  margin: 4px 0 6px 0;
+  padding: 5px 10px;
+  border-left: 2px solid var(--text-error, #f44336);
+  border-radius: 0 3px 3px 0;
+  background-color: rgba(244, 67, 54, 0.05);
+}
+
+.nm-not-found span {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-style: italic;
+}
