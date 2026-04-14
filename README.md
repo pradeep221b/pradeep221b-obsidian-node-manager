@@ -1,154 +1,120 @@
-# Node Manager - Obsidian Plugin
+# Node Manager for Obsidian
 
-A powerful Obsidian plugin for managing `[[wikilinks]]` vault-wide. Add, remove, and bulk-add terms with live preview, case-variant discovery, grouped accordion interface, and full operation history with undo.
+Manage `[[wikilinks]]` across your entire vault from one sidebar panel. No API keys. No internet. Just your notes.
 
-## Features
+---
 
-- **Dashboard** — Vault statistics (nodes & connections count), advanced nodes list with search/sort, top 25 / least 25 toggle
-- **Add Node** — Add `[[brackets]]` to terms with case-variant discovery, per-word preview buttons, live feedback
-- **Remove Node** — Remove `[[brackets]]` with per-word buttons, friendly preview descriptions, node file cleanup
-- **History** — View and undo recent operations (50 most recent), organized by date with collapsible groups
-- **Case-Insensitive Variant Search** — Type "air" → find "air", "Air", "AIR" all at once with separate buttons
-- **Grouped Accordion Preview** — Multi-word input grouped by typed term, collapsible, with variant counts
-- **Operation History** — All operations logged to `_System/operation-log.md`, full undo support
-- **Conflict Prevention** — Undo paired ADD/REMOVE entries safely without conflicting operations
-- **Windows Filesystem Safe** — Case-insensitive node file matching for Windows NTFS
+## What It Does
+
+If you've ever had to manually hunt through dozens of notes to add or remove a link, you know how tedious it gets. Node Manager handles that in bulk — from a single panel, without touching any note by hand.
+
+Here's what you can do:
+
+**Add links** — Pick a note, pick your targets, done. The plugin inserts the `[[wikilink]]` cleanly without duplicating existing ones.
+
+**Remove links** — Strip a specific wikilink from one note or from every note that contains it. It removes only the link syntax, leaving your surrounding text untouched.
+
+**Bulk add** — Select multiple notes at once and add the same link to all of them in one action. Useful when you're reorganizing a topic cluster or tagging a new MOC (Map of Content) across an existing set of notes.
+
+**Undo** — Made a mistake? Every action is reversible. One click brings your notes back to exactly how they were.
+
+**Analyze** — See which notes link to what. Get a clear picture of your vault's connection graph before you start making changes.
+
+---
+
+## Why I Built This
+
+I was building a second brain in Obsidian — daily notes, MOCs, topic clusters, the whole system. Every time I created a new hub note, I had to go back through 30–50 existing notes and manually add the link. That took longer than writing the note itself.
+
+I looked for a plugin that could do this. Nothing did exactly what I needed. So I built it.
+
+---
 
 ## Installation
 
-1. Clone or download this repository
-2. Place it in your Obsidian vault's `.obsidian/plugins/` directory
-3. Enable the plugin in Obsidian Settings → Community Plugins
-4. Click the ribbon icon or use commands to open
+**Manual install (current method):**
 
-## Building
+1. Download the latest release from the [Releases](../../releases) page
+2. Unzip the folder
+3. Copy the folder into your vault's plugin directory:
+   ```
+   YourVault/.obsidian/plugins/node-manager/
+   ```
+4. Open Obsidian → Settings → Community Plugins → Enable Node Manager
 
-```bash
-npm install
-npm run build
-```
+You need three files in that folder:
+- `main.js`
+- `manifest.json`
+- `styles.css`
 
-For development with watch mode:
-```bash
-npm run dev
-```
+---
 
-## Project Structure
+## How to Use It
 
-```
-node-manager-plugin/
-├── src/
-│   ├── main.ts              ← Plugin entry point, command registration
-│   ├── NodeManagerView.ts   ← 4-tab sidebar UI (Dashboard, Add, Remove, History)
-│   ├── NodeScanner.ts       ← Vault scanning, connection counting
-│   ├── NodeAdder.ts         ← Add brackets logic, case-variant discovery
-│   ├── NodeRemover.ts       ← Remove brackets logic
-│   ├── NodeMultiAdd.ts      ← Bulk add logic
-│   ├── NodeSimilar.ts       ← Near-duplicate detection
-│   ├── NodeHealth.ts        ← Orphan/broken link repair
-│   └── OperationLog.ts      ← Log reading/writing
-├── manifest.json            ← Plugin manifest
-├── package.json             ← Dependencies
-├── tsconfig.json            ← TypeScript config
-├── esbuild.config.mjs       ← Build config
-├── styles.css               ← Plugin styles (theme-aware, dark/light)
-├── main.js                  ← Bundled output (auto-generated)
-└── README.md
-```
+Open the Node Manager panel from the left sidebar ribbon icon.
 
-## Key Changes (Latest Sessions)
+**To add a wikilink to one note:**
+- Select the source note from the dropdown
+- Type or search the target note name
+- Click Add
 
-### Session 2 (2026-04-13)
-- **Health Tab Removed** — Cleaner UI, focus on core operations
-- **Dashboard Simplified** — Now shows only Nodes + Connections count + Advanced nodes section
-- **Advanced Nodes Section** — Top 25 / Least 25 toggle with real-time search filtering
-- **History In-Place Undo** — No full re-render, smooth row-by-row undo
-- **Undo Conflict Prevention** — Paired ADD/REMOVE entries auto-remove to prevent conflicting undos
-- **Preview Text Polish** — Better descriptions (em-dash, "links" instead of "brackets", "will be removed" instead of "deleted")
-- **Description Text Updates** — Clearer tab instructions for users
+**To bulk add across multiple notes:**
+- Switch to Bulk mode
+- Select your target notes (checkbox list)
+- Enter the link to add
+- Click Apply to All
 
-### Session 1 (2026-04-12)
-- **Per-Word Add/Remove Buttons** — Each term gets its own button in preview
-- **Auto-Clear Preview** — Disappears when all rows are done
-- **Not-Found Feedback** — Red-bordered notification below input
-- **Case-Variant Search** — `findCaseVariants()` and `findBracketedVariants()` methods
-- **Grouped Accordion Preview** — Collapsible groups by typed term with variant counts
-- **Windows Filesystem Bug Fix** — Case-insensitive node file lookup
-- **Dashboard Redesign** — Health card, metric cards, issues section
+**To remove a link:**
+- Select the note
+- Click the link you want to remove from the link list
+- Click Remove
 
-## Usage
+**To undo any action:**
+- Click the Undo button at the top of the panel
+- It restores the note to its exact previous state
 
-### Add a Node
-1. Click the Node Manager ribbon icon (network icon)
-2. Go to **Add Node** tab
-3. Type a term (e.g., "Python")
-4. Press Enter to see preview
-5. Each case variant gets its own `[Add]` button
-6. Variants are grouped by typed term with collapsible headers
-7. Click `[Add]` on any variant to add it
-8. Preview auto-clears when all rows are done
+**To analyze connections:**
+- Switch to Analyze tab
+- Select a note
+- See all incoming and outgoing links listed
 
-### Remove a Node
-1. Go to **Remove Node** tab
-2. Type a term
-3. Press Enter to see preview
-4. Same grouped, per-variant button interface
-5. Description shows: "[[term]] — X links across Y files · node file will be removed"
-6. Click `[Remove]` on any variant to remove it
+---
 
-### View Dashboard
-1. Go to **Dashboard** tab
-2. See **Nodes** and **Connections** counts
-3. Search or toggle between **Top 25** and **Least 25** most-connected nodes
-4. Color-coded by connection count: green (10+), yellow (3-9), red (0-2)
-5. Click `↻ Refresh` to rescan vault
+## What It Does Not Do
 
-### Check History
-1. Go to **History** tab
-2. See last 50 operations grouped by date
-3. Expand/collapse date groups with triangle toggle
-4. Click `[Undo]` on any operation to reverse it
-5. Paired ADD/REMOVE entries auto-remove to prevent conflicts
+- It does not connect to the internet
+- It does not read or send your data anywhere
+- It does not touch any file it hasn't been explicitly told to modify
+- It does not change your folder structure, frontmatter, or any content outside of `[[wikilink]]` syntax
 
-## Core Rules
-
-- **Case-Insensitive Discovery** — Type "air" to find all variants ("air", "Air", "AIR") that exist in vault
-- **Exact Case Matching for Add/Remove** — Each variant is added/removed as written (preserves exact casing)
-- **Whole-Word Boundaries** — "ML" never matches inside "HTML"
-- **No Double Brackets** — Already `[[bracketed]]` terms are skipped during add
-- **Append, Don't Overwrite** — Node files appended to, never truncated
-- **Atomic Operations** — Multi-add is all-or-nothing
-- **Full History** — Every operation logged to `_System/operation-log.md`
-- **Scope** — Only `Chats/` and `Daily/` folders scanned for content; `Nodes/` folder for node files
+---
 
 ## Requirements
 
-- Obsidian 1.0.0+
-- No external dependencies
+- Obsidian v0.15.0 or later
+- Works on desktop (Windows, Mac, Linux)
+- Mobile support is not tested yet
 
-## Author
-
-Pradeep Sriramula
+---
 
 ## License
 
-GPL-3.0
+GNU General Public License v3.0
 
-## Changelog
+Copyright (C) 2026 Pradeep Sriramula
 
-### v1.0.0 (2026-04-13)
-- Health tab removed for cleaner UI
-- Dashboard simplified to nodes + connections + advanced search
-- Advanced nodes section with Top 25 / Least 25 toggle and search
-- History undo now in-place without re-render
-- Undo conflict prevention for paired ADD/REMOVE entries
-- Preview text descriptions improved
+This plugin is free software. You can redistribute it and modify it under the terms of the GPL v3. See the [LICENSE](LICENSE) file for the full text.
 
-### v0.9.0 (2026-04-12)
-- Per-word add/remove buttons in preview
-- Auto-clearing preview when all rows done
-- Case-insensitive variant search
-- Grouped accordion preview with collapsible headers
-- Windows filesystem case-insensitive node file lookup
-- Dashboard redesign with health card and metric cards
-- Not-found feedback below input bar
+---
+
+## Contributing
+
+Found a bug? Open an issue. Have an idea? Open a discussion. Pull requests are welcome.
+
+If you're adding a feature, open an issue first so we can talk through it before you spend time building it.
+
+---
+
+## Contact
+
+Built by Pradeep Sriramula. If you use this and it helps, let me know — always good to hear what people are actually doing with it.
